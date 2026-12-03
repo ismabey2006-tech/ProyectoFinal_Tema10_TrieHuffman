@@ -1,0 +1,2 @@
+El año pasado estudié redes y algoritmos de grafos. Este año estudio
+estructuras de datos: listas, árboles, mapas y colas de prioridad.

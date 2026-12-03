@@ -1,0 +1,4 @@
+La programación en Java permite construir estructuras de datos propias,
+como el Trie y el árbol de Huffman. Programar con buenas estructuras de
+datos facilita resolver problemas de búsqueda y compresión. ¡La programación
+es una destreza que se construye con práctica, paciencia y mucho café!
