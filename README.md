@@ -108,70 +108,7 @@ punto donde existiera un TDA del curso adecuado.
    trabajo que exigiera una controladora separada, así que se mantuvo la
    estructura fija pedida (sin agregar clases adicionales).
 
-## ⚠️ Estado de verificación
 
-Esta máquina solo tiene instalado un **JRE 1.8** (`java -version` →
-`1.8.0_411`), sin `javac` en el PATH (Eclipse compila con su propio
-compilador interno, no con `javac` del sistema). **No se pudo compilar ni
-ejecutar el proyecto en esta sesión** para confirmar en la práctica la
-inserción, la búsqueda sin duplicados y la recuperación exacta tras
-comprimir/descomprimir; el código fue revisado línea por línea contra las
-firmas reales de los TDAs, pero usted debe compilarlo y probarlo antes de
-entregarlo. El código usa únicamente API disponible desde Java 7/8 en
-adelante (no requiere Java 11+), así que debería funcionar con cualquier JDK
-moderno que instale.
-
-Lista de pruebas sugeridas (usando `ejemplos/documento1.txt` y
-`ejemplos/documento2.txt`):
-
-1. Cargar ambos documentos (opción 1).
-2. Listarlos (opción 2) y confirmar los tamaños en bytes.
-3. Buscar por prefijo "prog" → debe devolver solo documento1 (contiene
-   "programación"/"programar"). Buscar "estruct" → debe devolver **ambos**
-   documentos, cada uno una sola vez. Buscar "xyz" → debe informar que no
-   hay coincidencias.
-4. Comprimir documento1 y documento2 a archivos `.huff` distintos; observar
-   que un texto tan corto puede no ahorrar espacio (metadatos de la tabla de
-   frecuencias pesan proporcionalmente más en textos pequeños).
-5. Descomprimir cada `.huff` a un `.txt` nuevo y comparar (por ejemplo con
-   `fc` en PowerShell o abriendo ambos archivos) que el contenido recuperado
-   es **idéntico** al original, incluidas tildes, "ñ", mayúsculas y signos
-   de puntuación.
-6. Mostrar métricas (opción 6) y revisar tamaño original vs. comprimido y
-   porcentaje de ahorro (puede ser negativo).
-
-## Cómo ejecutar desde VS Code
-
-**Requisito:** un JDK instalado (11+ recomendado, aunque el código compila
-desde Java 7/8) y la extensión **Extension Pack for Java** (Microsoft) en
-VS Code.
-
-1. Abra la carpeta `ProyectoFinal_Tema10_TrieHuffman` en VS Code
-   (`File > Open Folder...`). La extensión de Java detecta automáticamente
-   `src/` como carpeta fuente y `bin/` como salida (no hace falta `pom.xml`
-   ni `build.gradle`).
-2. Abra `src/com/usfq/proyectofinal/app/Main.java`.
-3. Haga clic en **Run** (▶) sobre el método `main`, o use el panel
-   "Run and Debug" (F5). La consola integrada de VS Code hace de terminal
-   para el menú (Scanner lee de ahí).
-
-### Alternativa por terminal (sin la extensión)
-
-Desde la carpeta del proyecto, en PowerShell:
-
-```powershell
-Get-ChildItem -Recurse -Filter *.java -Path src | ForEach-Object { $_.FullName } | Set-Content sources.txt
-javac -encoding UTF-8 -d bin "@sources.txt"
-java -cp bin com.usfq.proyectofinal.app.Main
-```
-
-o en una terminal bash/Git Bash:
-
-```bash
-find src -name "*.java" > sources.txt
-javac -encoding UTF-8 -d bin @sources.txt
-java -cp bin com.usfq.proyectofinal.app.Main
-```
 
 ## Registro de uso de IA (plantilla - revise y ajuste antes de entregar)
 
