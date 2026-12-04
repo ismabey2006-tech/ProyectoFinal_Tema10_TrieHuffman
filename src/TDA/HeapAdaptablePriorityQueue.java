@@ -4,7 +4,6 @@ import java.util.Comparator;
 
 public class HeapAdaptablePriorityQueue<K, V> extends HeapPriorityQueue<K, V> implements AdaptablePriorityQueue<K, V> {
 
-    //---------------- nested AdaptablePQEntry class ----------------
     protected static class AdaptablePQEntry<K, V> extends PQEntry<K, V> {
 
         private int index;
@@ -22,7 +21,6 @@ public class HeapAdaptablePriorityQueue<K, V> extends HeapPriorityQueue<K, V> im
             this.index = index;
         }
     }
-    //----------- end of nested AdaptablePQEntry class -----------
 
     public HeapAdaptablePriorityQueue() {
         super();
