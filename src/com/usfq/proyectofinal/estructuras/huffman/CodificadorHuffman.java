@@ -11,27 +11,6 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 
-/**
- * Conteo de frecuencias, construcción del árbol de Huffman, codificación y
- * decodificación. No realiza entrada/salida por consola ni maneja archivos:
- * solo transforma String &lt;-&gt; byte[]. La lectura/escritura de archivos
- * queda en Main.
- *
- * Formato del arreglo comprimido (independiente de la ejecución que lo
- * generó, para poder descomprimirlo en otra ejecución distinta):
- *   int  numeroDeSimbolosDistintos
- *   por cada símbolo: char simbolo (2 bytes) + int frecuencia (4 bytes)
- *   int  totalDeBitsCodificados
- *   bits empaquetados en bytes (8 bits por byte, el último byte puede
- *   quedar con bits de relleno que se ignoran gracias a totalDeBitsCodificados)
- *
- * Al descomprimir se reconstruye la tabla de frecuencias leída del archivo
- * y, con ella, el mismo árbol de Huffman: construirArbol ordena los
- * símbolos antes de insertarlos en la cola de prioridad (ver su javadoc),
- * por lo que es determinístico dado el mismo mapa de frecuencias. Así no
- * es necesario guardar el árbol ni los códigos, solo las frecuencias
- * originales.
- */
 public class CodificadorHuffman {
 
     public Map<Character, Integer> contarFrecuencias(String contenido) {
@@ -44,22 +23,6 @@ public class CodificadorHuffman {
         return frecuencias;
     }
 
-    /**
-     * Construye el árbol uniendo repetidamente los dos nodos de menor
-     * frecuencia mediante la cola de prioridad mínima. Devuelve null si no
-     * hay símbolos (texto vacío); devuelve una hoja suelta si hay un único
-     * símbolo distinto.
-     *
-     * Importante: ChainHashMap (TDA.AbstractHashMap) elige al azar, en cada
-     * instancia, los valores scale/shift de su función de hash, así que
-     * frecuencias.keySet() puede entregar los símbolos en un orden distinto
-     * en cada ejecución (compresión vs. descompresión). Si dos símbolos
-     * comparten frecuencia, insertarlos en distinto orden en la cola de
-     * prioridad produciría un árbol con otra forma y, por lo tanto, otros
-     * códigos. Para que el árbol sea siempre el mismo dado el mismo mapa de
-     * frecuencias, primero se ordenan los símbolos por su código de
-     * carácter y luego se insertan en ese orden fijo.
-     */
     public NodoHuffman construirArbol(Map<Character, Integer> frecuencias) {
         Character[] simbolos = new Character[frecuencias.size()];
         int i = 0;
@@ -85,7 +48,6 @@ public class CodificadorHuffman {
         return cola.removeMin().getKey();
     }
 
-    /** Orden por inserción: el conjunto de símbolos distintos de un texto es pequeño. */
     private void ordenarPorCodigoDeCaracter(Character[] simbolos) {
         for (int i = 1; i < simbolos.length; i++) {
             char actual = simbolos[i];
@@ -98,12 +60,6 @@ public class CodificadorHuffman {
         }
     }
 
-    /**
-     * Genera los códigos binarios recorriendo el árbol (0 = izquierda,
-     * 1 = derecha). Caso especial: si el árbol es una sola hoja (un único
-     * símbolo distinto en el texto), se le asigna el código "0" para que
-     * cada ocurrencia use al menos un bit.
-     */
     public Map<Character, String> generarCodigos(NodoHuffman raiz) {
         Map<Character, String> codigos = new ChainHashMap<>();
         if (raiz == null) {
@@ -131,7 +87,6 @@ public class CodificadorHuffman {
         prefijo.deleteCharAt(prefijo.length() - 1);
     }
 
-    /** Comprime el contenido original completo (incluye espacios, saltos de línea y signos). */
     public byte[] comprimir(String contenido) {
         try {
             Map<Character, Integer> frecuencias = contarFrecuencias(contenido);
@@ -161,7 +116,6 @@ public class CodificadorHuffman {
         }
     }
 
-    /** Descomprime un arreglo generado por {@link #comprimir(String)}, en esta u otra ejecución. */
     public String descomprimir(byte[] datosComprimidos) {
         try {
             DataInputStream entrada = new DataInputStream(new ByteArrayInputStream(datosComprimidos));
