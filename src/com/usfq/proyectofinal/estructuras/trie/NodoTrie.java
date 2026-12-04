@@ -5,17 +5,6 @@ import TDA.DoublyLinkedList;
 import TDA.Map;
 import com.usfq.proyectofinal.modelo.Documento;
 
-/**
- * Nodo del Trie: un hijo por carácter y, si el nodo marca el final de una
- * palabra completa, la lista de documentos donde aparece esa palabra.
- *
- * Invariante: {@link #agregarDocumento(Documento)} solo debe invocarse una
- * vez por (palabra, documento). Esa deduplicación la garantiza
- * {@link TrieDocumentos#indexarDocumento(Documento)}, porque
- * DoublyLinkedList.find() de los TDAs del curso no distingue "no encontrado"
- * de "es el último elemento", así que no es confiable para comprobar
- * duplicados.
- */
 public class NodoTrie {
 
     private final Map<Character, NodoTrie> hijos;
