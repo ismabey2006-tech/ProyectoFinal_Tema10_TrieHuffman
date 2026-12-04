@@ -121,9 +121,4 @@ punto donde existiera un TDA del curso adecuado.
   TDAs; detección y documentación de dos comportamientos no obvios de los
   TDAs (`DoublyLinkedList.find()` y el hash aleatorio de
   `AbstractHashMap`) y las adaptaciones mínimas para trabajar con ellos sin
-  modificarlos; redacción de este README e instrucciones de ejecución.
-- **Lo que el estudiante debe confirmar antes de entregar:** compilar el
-  proyecto, ejecutar las pruebas sugeridas arriba, y poder explicar en clase
-  cada decisión de diseño (especialmente los puntos 2 y 3 de esta
-  sección y por qué el código no pudo verificarse automáticamente en la
-  sesión de asistencia).
+  modificarlos.
