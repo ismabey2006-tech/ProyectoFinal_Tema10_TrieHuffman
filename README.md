@@ -20,10 +20,7 @@ ProyectoFinal_Tema10_TrieHuffman/
 └── README.md
 ```
 
-`src/TDA` es una **copia** de `C:\Users\ismab\eclipse-workspace\ED_2026010\src\TDA`
-(no se modificó el original). Se copió completa, sin `module-info.java`, para
-que el proyecto sea autocontenido y compilable con `javac` o desde VS Code
-sin depender del proyecto de Eclipse.
+
 
 ## TDAs del curso reutilizados
 
@@ -33,8 +30,6 @@ sin depender del proyecto de Eclipse.
 | Lista | `TDA.DoublyLinkedList` | documentos asociados a una palabra, lista de documentos cargados en `Main` |
 | Cola de prioridad mínima | `TDA.PriorityQueue` / `TDA.HeapPriorityQueue` | construcción del árbol de Huffman |
 
-No se usó `HashMap`, `ArrayList` ni `PriorityQueue` de `java.util` en ningún
-punto donde existiera un TDA del curso adecuado.
 
 ## Decisiones de diseño que vale la pena poder explicar en clase
 
