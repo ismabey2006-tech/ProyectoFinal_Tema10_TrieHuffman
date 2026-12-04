@@ -2,10 +2,6 @@ package com.usfq.proyectofinal.modelo;
 
 import java.nio.charset.StandardCharsets;
 
-/**
- * Entidad simple: identificador, nombre, contenido original intacto y
- * métricas de compresión. No realiza entrada/salida por consola.
- */
 public class Documento {
 
     private final int id;
@@ -53,7 +49,6 @@ public class Documento {
         this.comprimido = true;
     }
 
-    /** Porcentaje de ahorro respecto al tamaño original. Puede ser negativo. */
     public double getPorcentajeAhorro() {
         if (!comprimido || tamanioOriginalBytes == 0) {
             return 0.0;
