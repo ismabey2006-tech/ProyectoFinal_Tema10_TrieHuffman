@@ -64,16 +64,11 @@ private Node<E> next;
         return answer;
     }
 
-    /**
-     * Recorre del primero al ultimo sin retirar elementos.
-     * No modificar la estructura mientras se utiliza el iterador.
-     */
     @Override
     public Iterator<E> iterator() {
         return new ListIterator();
     }
 
-    // Cada iterador conserva su propia posicion en la lista.
     private class ListIterator implements Iterator<E> {
         private Node<E> actual = head;
 
