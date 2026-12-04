@@ -1,28 +1,6 @@
 package TDA;
 
-/*
-Implementacion del TDA SingleLinkedList del libro Michael T. Goodrich, Roberto Tamassia, Michael H. Goldwasser. Data Structures and
-Algorithms in Java, 6th Edition. ISBN: 978-1-118-77133-4. Wiley, 2014.
-*/
-
 public class SingleLinkedList <E>{
-    // private static class Node<E>{
-    //     private E element;
-    //     private Node<E> next;
-    //     public Node(E e, Node<E> n){
-    //         element = e;
-    //         next = n;
-    //     }
-    //     public E getElement(){
-    //         return element;
-    //     }
-    //     public Node<E> getNext(){
-    //         return next;
-    //     }
-    //     public void setNext(Node<E> n) {
-    //         next = n;
-    //     }
-    // }
     private Node<E> head = null;
     private Node<E> tail = null;
     private int size = 0;
