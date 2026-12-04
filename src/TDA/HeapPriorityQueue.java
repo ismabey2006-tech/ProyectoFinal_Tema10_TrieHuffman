@@ -22,7 +22,6 @@ public class HeapPriorityQueue<K, V> extends AbstractPriorityQueue<K, V> {
         heapify();
     }
 
-    // protected utilities
     protected int parent(int j) {
         return (j - 1) / 2;
     }
