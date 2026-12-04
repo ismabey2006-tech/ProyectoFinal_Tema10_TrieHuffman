@@ -206,7 +206,6 @@ public class AdjacencyMapGraph<V, E> implements Graph<V, E> {
         edges.remove(edge.getPosition());
     }
 
-    //@SuppressWarnings({"unchecked"})
     private InnerVertex<V> validate(Vertex<V> v) {
         if (!(v instanceof InnerVertex)) {
             throw new IllegalArgumentException("Invalid vertex");
@@ -218,7 +217,6 @@ public class AdjacencyMapGraph<V, E> implements Graph<V, E> {
         return vert;
     }
 
-    //@SuppressWarnings({"unchecked"})
     private InnerEdge<E> validate(Edge<E> e) {
         if (!(e instanceof InnerEdge)) {
             throw new IllegalArgumentException("Invalid edge");
